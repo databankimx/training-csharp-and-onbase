@@ -29,7 +29,7 @@ By default, the setup installs:
 * Git
 * PowerShell 7
 * .NET SDK 10
-* Visual Studio 17 Community with: ManagedDesktop, NetWeb, 4.8.TargetingPack
+* Visual Studio 2026 Community with: ManagedDesktop, NetWeb, 4.8.TargetingPack
 
 The setup then runs these steps: Restore the solution; Build LessonRunner and LessonRunner.Wpf. At the end it opens the solution in Visual Studio and starts the lesson runner program.
 

@@ -32,7 +32,7 @@
       "install": true,
       "required": true,
       "description": "Visual Studio Community with the workloads this tutorial uses.",
-      "pinned": "17",
+      "pinned": "18",
       "workloads": [
         "Microsoft.VisualStudio.Workload.ManagedDesktop",
         "Microsoft.VisualStudio.Workload.NetWeb",
