@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "name": "Working With C# and OnBase",
   "folder": "training-csharp-and-onbase",
   "repoUrl": "https://github.com/databankimx/training-csharp-and-onbase.git",
@@ -7,23 +7,31 @@
   "baseDirectory": "C:\\Development\\training",
   "runTests": false,
   "installs": {
-    "notepadPlusPlus": { "install": true, "winget": "Notepad++.Notepad++" },
+    "notepadPlusPlus": { "install": true, "required": false, "description": "Notepad++, a simple text editor for viewing files.", "winget": "Notepad++.Notepad++" },
     "git": {
       "install": true,
+      "required": true,
+      "description": "Git, used to download and update this tutorial's code.",
       "winget": "Git.Git"
     },
     "powershell7": {
       "install": true,
+      "required": false,
+      "description": "PowerShell 7, the shell that runs this tutorial's scripts.",
       "pinned": "7",
       "winget": "Microsoft.PowerShell"
     },
     "dotnet": {
       "install": true,
+      "required": true,
+      "description": "The .NET 10 SDK, used to build and test the C# projects.",
       "pinned": "10",
       "winget": "Microsoft.DotNet.SDK.10"
     },
     "visualStudio": {
       "install": true,
+      "required": true,
+      "description": "Visual Studio Community with the workloads this tutorial uses.",
       "pinned": "17",
       "workloads": [
         "Microsoft.VisualStudio.Workload.ManagedDesktop",
