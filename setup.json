@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 3,
+  "name": "Working With C# and OnBase",
+  "folder": "training-csharp-and-onbase",
+  "repoUrl": "https://github.com/databankimx/training-csharp-and-onbase.git",
+  "branch": "main",
+  "baseDirectory": "C:\\Development\\training",
+  "runTests": false,
+  "installs": {
+    "notepadPlusPlus": { "install": true, "required": false, "description": "Notepad++, a simple text editor for viewing files.", "winget": "Notepad++.Notepad++" },
+    "git": {
+      "install": true,
+      "required": true,
+      "description": "Git, used to download and update this tutorial's code.",
+      "winget": "Git.Git"
+    },
+    "powershell7": {
+      "install": true,
+      "required": false,
+      "description": "PowerShell 7, the shell that runs this tutorial's scripts.",
+      "pinned": "7",
+      "winget": "Microsoft.PowerShell"
+    },
+    "dotnet": {
+      "install": true,
+      "required": true,
+      "description": "The .NET 10 SDK, used to build and test the C# projects.",
+      "pinned": "10",
+      "winget": "Microsoft.DotNet.SDK.10"
+    },
+    "visualStudio": {
+      "install": true,
+      "required": true,
+      "description": "Visual Studio Community with the workloads this tutorial uses.",
+      "pinned": "18",
+      "workloads": [
+        "Microsoft.VisualStudio.Workload.ManagedDesktop",
+        "Microsoft.VisualStudio.Workload.NetWeb",
+        "Microsoft.Net.Component.4.8.TargetingPack"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "name": "Restore the solution",
+      "type": "msbuild-restore",
+      "solution": "DataBank.DeveloperTraining.sln"
+    },
+    {
+      "name": "Build LessonRunner and LessonRunner.Wpf",
+      "type": "dotnet-build",
+      "folder": ".",
+      "projects": [
+        "LessonRunner",
+        "LessonRunner.Wpf"
+      ]
+    }
+  ],
+  "launch": {
+    "ide": "visualstudio",
+    "solution": "DataBank.DeveloperTraining.sln",
+    "kind": "exe",
+    "file": "LessonRunner.Wpf\\bin\\Debug\\net10.0-windows\\LessonRunner.Wpf.exe",
+    "folder": "LessonRunner.Wpf\\bin\\Debug\\net10.0-windows"
+  }
+}
