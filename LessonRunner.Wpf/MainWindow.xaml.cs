@@ -23,6 +23,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Threading;
 using LessonRunner.Core.Execution;
 using LessonRunner.Core.Models;
 using LessonRunner.Core.Parsing;
@@ -60,6 +61,9 @@ public partial class MainWindow : Window
         SourceEditor.Document.TextChanged += SourceEditor_TextChanged;
         SourceEditor.PreviewKeyDown        += SourceEditor_PreviewKeyDown;
         LoadChapters();
+
+        // The tree's items get their containers during layout, so the last lesson is restored after the window has loaded.
+        Dispatcher.BeginInvoke(new Action(RestoreLastLesson), DispatcherPriority.Loaded);
     }
 
     protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
@@ -130,6 +134,8 @@ public partial class MainWindow : Window
         };
         if (folder is not null)
             LoadLessonMd(folder);
+        else
+            LessonViewer.Document = MarkdownRenderer.Render(LessonViewModel.Instance.Markdown);
     }
     #endregion
 
@@ -149,6 +155,7 @@ public partial class MainWindow : Window
             StepList.SelectedIndex = 0;
 
         LoadLessonMd(chapter.ProjectFolder);
+        SaveCurrentLesson();
     }
 
     private void ChapterTree_SelectedItemChanged(object sender,
@@ -183,6 +190,101 @@ public partial class MainWindow : Window
         }
         _selectedStep = step;
         DisplayStep(step);
+        SaveCurrentLesson();
+    }
+    #endregion
+
+    #region Startup and Last Lesson
+    // Opens the chapter and step from the last session. With no saved lesson, or when its chapter no longer exists, shows the welcome page.
+    private void RestoreLastLesson()
+    {
+        var last = LastLessonStore.Load();
+        if (last is null || !SelectChapterInTree(last.ChapterFolder))
+        {
+            ShowWelcome();
+            return;
+        }
+
+        if (last.StepFile is null)
+            return;
+
+        var step = _currentSteps.FirstOrDefault(candidate =>
+            string.Equals(Path.GetFileName(candidate.SourceFile), last.StepFile, StringComparison.OrdinalIgnoreCase));
+        if (step is not null)
+            StepList.SelectedItem = step;
+    }
+
+    // Selects a chapter in the tree, expanding its group when the chapter is a supplemental. Returns false when no chapter has that folder.
+    private bool SelectChapterInTree(string projectFolder)
+    {
+        ChapterTree.UpdateLayout();
+        foreach (var group in ChapterTree.Items.OfType<ChapterGroup>())
+        {
+            if (ChapterTree.ItemContainerGenerator.ContainerFromItem(group) is not System.Windows.Controls.TreeViewItem groupItem)
+                continue;
+
+            if (group.Main.ProjectFolder.Equals(projectFolder, StringComparison.OrdinalIgnoreCase))
+            {
+                groupItem.IsSelected = true;
+                return true;
+            }
+
+            var supplemental = group.Supplementals.FirstOrDefault(chapter =>
+                chapter.ProjectFolder.Equals(projectFolder, StringComparison.OrdinalIgnoreCase));
+            if (supplemental is null)
+                continue;
+
+            groupItem.IsExpanded = true;
+            groupItem.UpdateLayout();
+            if (groupItem.ItemContainerGenerator.ContainerFromItem(supplemental) is System.Windows.Controls.TreeViewItem childItem)
+            {
+                childItem.IsSelected = true;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Shows the welcome page in the lesson pane. The step pane stays empty until a step is chosen.
+    private void ShowWelcome()
+    {
+        var markdown = LoadWelcomeMarkdown();
+        LessonViewModel.Instance.ChapterName = string.Empty;
+        LessonViewModel.Instance.Markdown    = markdown;
+        LessonViewer.Document = MarkdownRenderer.Render(markdown);
+
+        // The window opens on the Source tab, which is empty until a step is chosen. Show the welcome on the Lesson tab (index 1).
+        ContentTabs.SelectedIndex = 1;
+    }
+
+    // Reads the welcome page embedded in this assembly.
+    private static string LoadWelcomeMarkdown()
+    {
+        using var stream = typeof(MainWindow).Assembly.GetManifestResourceStream("LessonRunner.Wpf.Welcome.md");
+        if (stream is null)
+            return "# Welcome\n\nChoose a chapter on the left to begin.";
+
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
+    }
+
+    // Remembers the chapter and step that are open now, so the next launch opens them.
+    private void SaveCurrentLesson()
+    {
+        var folder = ChapterTree.SelectedItem switch
+        {
+            ChapterEntry  e => e.ProjectFolder,
+            ChapterGroup  g => g.Main.ProjectFolder,
+            _               => null
+        };
+        if (folder is null)
+            return;
+
+        var stepFile = StepList.SelectedItem is LessonStep step && !string.IsNullOrEmpty(step.SourceFile)
+            ? Path.GetFileName(step.SourceFile)
+            : null;
+        LastLessonStore.Save(new LastLesson(folder, stepFile));
     }
     #endregion
 
