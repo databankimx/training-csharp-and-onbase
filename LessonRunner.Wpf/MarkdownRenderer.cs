@@ -122,6 +122,46 @@ public static class MarkdownRenderer
     /// Gets or sets the brush used to render blockquotes.
     /// </summary>
     public static Brush  QuoteColor    { get; set; } = new SolidColorBrush(Color.FromRgb(0x6A, 0x6A, 0x6A));
+
+    /// <summary>
+    /// Gets or sets the brush used for keywords in highlighted code.
+    /// </summary>
+    public static Brush  CodeKeywordColor   { get; set; } = new SolidColorBrush(Color.FromRgb(0x56, 0x9C, 0xD6));
+
+    /// <summary>
+    /// Gets or sets the brush used for comments in highlighted code.
+    /// </summary>
+    public static Brush  CodeCommentColor   { get; set; } = new SolidColorBrush(Color.FromRgb(0x6A, 0x99, 0x55));
+
+    /// <summary>
+    /// Gets or sets the brush used for strings in highlighted code.
+    /// </summary>
+    public static Brush  CodeStringColor    { get; set; } = new SolidColorBrush(Color.FromRgb(0xCE, 0x91, 0x78));
+
+    /// <summary>
+    /// Gets or sets the brush used for numbers in highlighted code.
+    /// </summary>
+    public static Brush  CodeNumberColor    { get; set; } = new SolidColorBrush(Color.FromRgb(0xB5, 0xCE, 0xA8));
+
+    /// <summary>
+    /// Gets or sets the brush used for markup tag names in highlighted code.
+    /// </summary>
+    public static Brush  CodeTagColor       { get; set; } = new SolidColorBrush(Color.FromRgb(0x56, 0x9C, 0xD6));
+
+    /// <summary>
+    /// Gets or sets the brush used for markup attribute names in highlighted code.
+    /// </summary>
+    public static Brush  CodeAttributeColor { get; set; } = new SolidColorBrush(Color.FromRgb(0x9C, 0xDC, 0xFE));
+
+    /// <summary>
+    /// Gets or sets the brush used for variables in highlighted code.
+    /// </summary>
+    public static Brush  CodeVariableColor  { get; set; } = new SolidColorBrush(Color.FromRgb(0x9C, 0xDC, 0xFE));
+
+    /// <summary>
+    /// Gets or sets the brush used for type names in highlighted code.
+    /// </summary>
+    public static Brush  CodeTypeColor      { get; set; } = new SolidColorBrush(Color.FromRgb(0x4E, 0xC9, 0xB0));
     #endregion
 
     #region Methods
@@ -213,12 +253,49 @@ public static class MarkdownRenderer
             Margin     = new Thickness(0, 6, 0, 6),
             LineHeight = BaseFontSize * 1.6,
         };
-        para.Inlines.Add(new WpfRun(sb.ToString().TrimEnd()));
+        AddHighlightedCode(para, sb.ToString().TrimEnd(), fc.Info);
 
         var section = new WpfSection { Margin = new Thickness(0) };
         section.Blocks.Add(para);
         return section;
     }
+
+    // Adds code to a paragraph as colored runs, using the fence's language. A token that spans lines is split, and each break becomes a LineBreak.
+    private static void AddHighlightedCode(WpfParagraph paragraph, string code, string? info)
+    {
+        var language = info?.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+        foreach (var token in CodeHighlighter.Tokenize(code.Replace("\r", string.Empty), language))
+        {
+            var brush = CodeBrush(token.Kind);
+            var parts = token.Text.Split('\n');
+            for (var index = 0; index < parts.Length; index++)
+            {
+                if (index > 0)
+                {
+                    paragraph.Inlines.Add(new System.Windows.Documents.LineBreak());
+                }
+
+                if (parts[index].Length > 0)
+                {
+                    paragraph.Inlines.Add(new WpfRun(parts[index]) { Foreground = brush });
+                }
+            }
+        }
+    }
+
+    // The brush for a kind of highlighted code. Plain text uses the code foreground.
+    private static Brush CodeBrush(CodeTokenKind kind) => kind switch
+    {
+        CodeTokenKind.Comment   => CodeCommentColor,
+        CodeTokenKind.String    => CodeStringColor,
+        CodeTokenKind.Number    => CodeNumberColor,
+        CodeTokenKind.Keyword   => CodeKeywordColor,
+        CodeTokenKind.Tag       => CodeTagColor,
+        CodeTokenKind.Attribute => CodeAttributeColor,
+        CodeTokenKind.Variable  => CodeVariableColor,
+        CodeTokenKind.Type      => CodeTypeColor,
+        _                       => CodeFgColor,
+    };
 
     // Renders a Markdig CodeBlock (indented code) into a WPF Paragraph with monospaced font and code styling. The code content is extracted from the CodeBlock's lines, and the Paragraph is styled with background color, foreground color, padding, and margin to visually represent an indented code block.
     private static WpfParagraph RenderIndentedCode(CodeBlock cb)

@@ -2,7 +2,7 @@
 
 ## Why Bother With Hello World
 
-Every programming course on Earth opens with Hello World, and it's tempting to write that off as ceremony, the coding equivalent of a ribbon-cutting nobody asked for. It isn't. Printing one line of text to a screen is the smallest possible end-to-end proof that your entire toolchain actually works: the compiler found your source code, the build produced something runnable, the runtime loaded it, and the characters you typed came out the other end in the order you typed them.
+Every programming course on Earth opens with Hello World, and it's tempting to write that off as ceremony, the coding equivalent of a ribbon-cutting. It isn't. Printing one line of text to a screen is the smallest possible end-to-end proof that your entire toolchain actually works: the compiler found your source code, the build produced something runnable, the runtime loaded it, and the characters you typed came out the other end in the order you typed them.
 
 That's four separate things that can each fail on their own, and if one of them is broken, you want to find out now, while the only thing at stake is a greeting, rather than three chapters from now while you're debugging a database call and genuinely can't tell whether the problem is your query or your entire installation.
 
@@ -16,7 +16,7 @@ Before there's any code to write, there needs to be somewhere to write it. Two w
 
 ### A word on "Framework" versus "Core," since you're about to be asked to pick
 
-You're about to see two things both calling themselves ".NET," and they are not the same thing wearing a different hat. **.NET Framework** is the older, Windows-only runtime, been around since 2002, and it's what this solution builds against almost everywhere (`net48`, meaning .NET Framework 4.8, set once for the whole solution and inherited by every project). **.NET** (what Microsoft called ".NET Core" for years before dropping the "Core") is the newer, actively-developed, cross-platform successor, and it's what a handful of the more modern, web-facing projects elsewhere in this solution target instead. Both are C#. Both compile with the same compiler, mostly. They are still, underneath, different runtimes with different capabilities, different installed SDKs, and, as you're about to find out, different default project file formats. Knowing the difference exists now saves you a confusing afternoon later, the first time you go looking for a class that exists in one and not the other.
+You're about to see two things both calling themselves ".NET," and they are not the same thing wearing a different hat. **.NET Framework** is the older, Windows-only runtime, which has been around since 2002, and it's what this solution builds against almost everywhere (`net48`, meaning .NET Framework 4.8, set once for the whole solution and inherited by every project). **.NET** (what Microsoft called ".NET Core" for years before dropping the "Core") is the newer, actively-developed, cross-platform successor, and it's what a handful of the more modern, web-facing projects elsewhere in this solution target instead. Both are C#. Both compile with the same compiler, mostly. They are still, underneath, different runtimes with different capabilities, different installed SDKs, and, as you're about to find out, different default project file formats. Knowing the difference exists now saves you a confusing afternoon later, the first time you go looking for a class that exists in one and not the other.
 
 This chapter, like most of the solution, targets .NET Framework 4.8.
 
@@ -250,7 +250,7 @@ using System.Diagnostics;
 #endregion
 ```
 
-`#region` has exactly zero effect on the compiled output. The compiler notices it, does nothing with it, and produces identical IL whether it's there or not. Its entire purpose is letting your editor collapse a labeled block down to one line, which barely matters at a hundred lines and matters quite a lot once a file runs to a few thousand. This is a genuine style preference, not a rule, some teams ban regions outright on the theory that folding a mess doesn't clean it up. This solution uses them consistently as house style. Take it or leave it in your own code, but recognize it when you see it, because you'll see it in every project from here on.
+`#region` has exactly zero effect on the compiled output. The compiler notices it, does nothing with it, and produces identical IL whether it's there or not. Its entire purpose is letting your editor collapse a labeled block down to one line, which barely matters at a hundred lines and matters quite a lot once a file runs to a few thousand. This is a genuine style preference, not a rule. Some teams ban regions outright on the theory that folding a mess doesn't clean it up. This solution uses them consistently as house style. Take it or leave it in your own code, but recognize it when you see it, because you'll see it in every project from here on.
 
 ---
 
