@@ -25,6 +25,7 @@
     <Resource Include="Resources\Icon_Blue.svg" />
     <EmbeddedResource Include="Highlighting\CSharp-Dark.xshd" />
     <EmbeddedResource Include="Highlighting\CSharp-Light.xshd" />
+    <EmbeddedResource Include="Welcome.md" />
   </ItemGroup>
 
   <ItemGroup>

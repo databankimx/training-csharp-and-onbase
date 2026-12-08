@@ -99,10 +99,18 @@ public static class ThemeManager
         MarkdownRenderer.ProseBackground = Brush("#1E1E1E");
         MarkdownRenderer.ProseColor   = Brush("#D4D4D4");
         MarkdownRenderer.CodeBgColor  = Brush("#1A1A2E");
-        MarkdownRenderer.CodeFgColor  = Brush("#9CDCFE");
+        MarkdownRenderer.CodeFgColor  = Brush("#D4D4D4");
         MarkdownRenderer.HeadingColor = Brush("#569CD6");
         MarkdownRenderer.MutedColor   = Brush("#858585");
         MarkdownRenderer.RuleBrush    = Brush("#3F3F46");
+        MarkdownRenderer.CodeKeywordColor   = Brush("#569CD6");
+        MarkdownRenderer.CodeCommentColor   = Brush("#6A9955");
+        MarkdownRenderer.CodeStringColor    = Brush("#CE9178");
+        MarkdownRenderer.CodeNumberColor    = Brush("#B5CEA8");
+        MarkdownRenderer.CodeTagColor       = Brush("#569CD6");
+        MarkdownRenderer.CodeAttributeColor = Brush("#9CDCFE");
+        MarkdownRenderer.CodeVariableColor  = Brush("#9CDCFE");
+        MarkdownRenderer.CodeTypeColor      = Brush("#4EC9B0");
     }
     #endregion
 
@@ -129,10 +137,18 @@ public static class ThemeManager
         MarkdownRenderer.ProseBackground = Brush("#FFFFFF");
         MarkdownRenderer.ProseColor   = Brush("#1E1E1E");
         MarkdownRenderer.CodeBgColor  = Brush("#F5F5F5");
-        MarkdownRenderer.CodeFgColor  = Brush("#0451A5");
+        MarkdownRenderer.CodeFgColor  = Brush("#000000");
         MarkdownRenderer.HeadingColor = Brush("#0451A5");
         MarkdownRenderer.MutedColor   = Brush("#717171");
         MarkdownRenderer.RuleBrush    = Brush("#CCCEDB");
+        MarkdownRenderer.CodeKeywordColor   = Brush("#0000FF");
+        MarkdownRenderer.CodeCommentColor   = Brush("#008000");
+        MarkdownRenderer.CodeStringColor    = Brush("#A31515");
+        MarkdownRenderer.CodeNumberColor    = Brush("#098658");
+        MarkdownRenderer.CodeTagColor       = Brush("#800000");
+        MarkdownRenderer.CodeAttributeColor = Brush("#E50000");
+        MarkdownRenderer.CodeVariableColor  = Brush("#001080");
+        MarkdownRenderer.CodeTypeColor      = Brush("#267F99");
     }
     #endregion
 
